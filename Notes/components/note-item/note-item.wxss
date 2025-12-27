@@ -1,0 +1,28 @@
+/* components/note-item/note-item.wxss */
+.note-item {
+  padding: 20rpx;
+}
+
+.note-banner {
+  width: 100%;
+  border-radius: 20rpx;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+}
+.other {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 52rpx;
+}
+.author {
+  text-align: center;
+}
+.author-img {
+  width: 60rpx;
+}
+.author-name {
+  font-size: 24rpx;
+}

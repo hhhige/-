@@ -1,0 +1,15 @@
+<view class="note-item" bind:tap="gotoDetail">
+  <image class="note-banner" src="/assets/notes/{{ note.banner }}" mode="widthFix" />
+  <view class="content">
+    <view class="note-info">
+      <view class="title">{{ note.title }}</view>
+      <view class="other">
+        {{note.year}}年{{note.month}}月{{note.day}}日 / {{note.count}}天 / {{note.imgCount}}图
+      </view>
+    </view>
+    <view class="author">
+      <image class="author-img" src="/assets/author/{{ note.author.img }}" mode="widthFix" />
+      <view class="author-name">{{ note.author.name }}</view>
+    </view>
+  </view>
+</view>

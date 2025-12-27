@@ -1,0 +1,5 @@
+<view class="index">
+  <block wx:for="{{ notes }}" wx:key="id">
+    <note-item note="{{ item }}"></note-item>
+  </block>
+</view>

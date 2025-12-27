@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/my/my",
+    "pages/detail/detail",
+    "pages/input/input"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "小熊日记",
+    "navigationBarBackgroundColor": "#3eb7df"
+  },
+  "tabBar": {
+    "color": "#707070",
+    "selectedColor": "#3eb7df",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "印记",
+        "iconPath": "/assets/tabbar/notes.png",
+        "selectedIconPath": "/assets/tabbar/notes-s.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/assets/tabbar/my.png",
+        "selectedIconPath": "/assets/tabbar/my-s.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

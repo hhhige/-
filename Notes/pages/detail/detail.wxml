@@ -1,0 +1,20 @@
+<view class="detail">
+  <swiper class="swiper" indicator-dots="{{indicatorDots}}"
+        autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}" circular="{{circular}}">
+    <swiper-item wx:for="{{ note.imgs }}" wx:key="*this">
+      <image class="swiper-img" src="/assets/notes/{{ item }}" mode="" />
+    </swiper-item>
+  </swiper>
+  <view class="content">
+    <view class="note-info">
+      <view class="title">{{ note.title }}</view>
+      <view class="other">
+        {{note.year}}年{{note.month}}月{{note.day}}日 / {{note.count}}天 / {{note.imgCount}}图
+      </view>
+    </view>
+    <view class="author">
+      <image class="author-img" src="/assets/author/{{ note.author.img }}" mode="widthFix" />
+      <view class="author-name">{{ note.author.name }}</view>
+    </view>
+  </view>
+</view>

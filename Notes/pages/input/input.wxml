@@ -1,0 +1,82 @@
+<!-- pages/input/input.wxml -->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="back-btn" bindtap="onCancel">
+      <text>取消</text>
+    </view>
+    <view class="title">{{diaryTitle || '添加日记'}}</view>
+    <view class="save-btn" bindtap="onSaveDiary">
+      <text>保存</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view class="content" scroll-y>
+    <!-- 标题输入 -->
+    <view class="input-group">
+      <input 
+        class="title-input" 
+        placeholder="日记标题" 
+        value="{{diaryTitle}}"
+        bindinput="onTitleChange"
+        maxlength="30"
+      />
+    </view>
+
+    <!-- 日期显示 -->
+    <view class="date-display">
+      <text>{{currentDate}}</text>
+    </view>
+
+    <!-- 内容输入 -->
+    <view class="input-group">
+      <textarea 
+        class="content-input" 
+        placeholder="写下今天的心情..." 
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="1000"
+        auto-height
+      />
+      <view class="word-count">{{content.length}}/1000</view>
+    </view>
+
+    <!-- 图片上传区域 -->
+    <view class="images-section">
+      <view class="section-title">添加图片</view>
+      <view class="images-container">
+        <!-- 已有图片 -->
+        <block wx:for="{{images}}" wx:key="index">
+          <view class="image-item">
+            <image 
+              class="image-preview" 
+              src="{{item}}" 
+              mode="aspectFill"
+              bindtap="onPreviewImage"
+              data-index="{{index}}"
+            />
+            <view 
+              class="delete-btn" 
+              bindtap="onDeleteImage"
+              data-index="{{index}}"
+            >
+              ×
+            </view>
+          </view>
+        </block>
+        
+        <!-- 添加图片按钮 -->
+        <view 
+          class="add-image-btn" 
+          bindtap="onAddImage"
+          wx:if="{{images.length < 9}}"
+        >
+          <text class="plus-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+      <view class="image-tips">最多可添加9张图片</view>
+    </view>
+  </scroll-view>
+</view>
